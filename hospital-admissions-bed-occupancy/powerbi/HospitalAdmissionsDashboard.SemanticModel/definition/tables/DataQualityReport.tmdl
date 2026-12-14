@@ -1,0 +1,48 @@
+table DataQualityReport
+	lineageTag: 003569fa-0ae0-5b6f-8654-00f8f5cb5dfa
+
+	measure 'Affected Records Count' = SUM(DataQualityReport[affected_records])
+		formatString: #,0
+		lineageTag: a0599e4f-061d-55df-b5a4-8a77e622ce61
+
+	column check_name
+		dataType: string
+		lineageTag: 86fc6388-5b58-5808-a1a6-7649c7e5077a
+		summarizeBy: none
+		sourceColumn: check_name
+
+	column severity
+		dataType: string
+		lineageTag: 4f5fb43d-20bc-573b-a7ed-90775fa532c5
+		summarizeBy: none
+		sourceColumn: severity
+
+	column affected_records
+		dataType: int64
+		formatString: #,0
+		lineageTag: 412605db-97e7-5a99-95e7-134d506eaa29
+		summarizeBy: sum
+		sourceColumn: affected_records
+
+	column resolution_applied
+		dataType: string
+		lineageTag: 553aa78e-51f2-56c5-9c63-02d3729aafa0
+		summarizeBy: none
+		sourceColumn: resolution_applied
+
+	column sample_admission_ids
+		dataType: string
+		lineageTag: 93c1093c-4d14-51bf-9267-ae44a38a73ac
+		summarizeBy: none
+		sourceColumn: sample_admission_ids
+
+	partition DataQualityReport = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Charu\.gemini\antigravity\scratch\hospital-admissions-bed-occupancy\data\processed\data_quality_report.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"check_name", text}, {"severity", text}, {"affected_records", Int64.Type}, {"resolution_applied", text}, {"sample_admission_ids", text}}, "en-US")
+				in
+				    ChangedType
+

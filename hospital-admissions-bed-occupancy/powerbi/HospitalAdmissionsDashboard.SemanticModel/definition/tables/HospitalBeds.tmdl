@@ -1,0 +1,48 @@
+table HospitalBeds
+	lineageTag: 51b9ea75-7c2b-5af9-9a8f-2466682009ca
+
+	measure 'Total Beds' = CALCULATE(COUNTROWS(HospitalBeds), HospitalBeds[is_active] = 1)
+		formatString: #,0
+		lineageTag: abf01a1d-9190-5163-809e-a3a4647b5ed4
+
+	column bed_id
+		dataType: string
+		lineageTag: 3a21232d-a061-5ae8-a8b8-2a1c51fac3ff
+		summarizeBy: none
+		sourceColumn: bed_id
+
+	column department
+		dataType: string
+		lineageTag: 74c48b9c-d8ff-545f-bc0b-dcbc4079dcd4
+		summarizeBy: none
+		sourceColumn: department
+
+	column ward_name
+		dataType: string
+		lineageTag: 8eb29905-eeca-523b-b41a-0916caaa6a24
+		summarizeBy: none
+		sourceColumn: ward_name
+
+	column bed_type
+		dataType: string
+		lineageTag: 30f68cdc-9342-5a64-841f-bdb27263fc5d
+		summarizeBy: none
+		sourceColumn: bed_type
+
+	column is_active
+		dataType: int64
+		formatString: 0
+		lineageTag: 48f5079e-8311-585a-8b88-255f69411d9f
+		summarizeBy: sum
+		sourceColumn: is_active
+
+	partition HospitalBeds = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Charu\.gemini\antigravity\scratch\hospital-admissions-bed-occupancy\data\processed\hospital_beds_cleaned.csv"), [Delimiter=",", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"bed_id", text}, {"department", text}, {"ward_name", text}, {"bed_type", text}, {"is_active", Int64.Type}}, "en-US")
+				in
+				    ChangedType
+

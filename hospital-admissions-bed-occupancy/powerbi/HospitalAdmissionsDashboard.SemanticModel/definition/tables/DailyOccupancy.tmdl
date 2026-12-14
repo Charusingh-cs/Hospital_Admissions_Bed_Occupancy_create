@@ -1,0 +1,84 @@
+table DailyOccupancy
+	lineageTag: 1d84e508-5c92-5330-906e-466cfea53807
+
+	measure 'Bed Occupancy Percentage' = DIVIDE(SUM(DailyOccupancy[occupied_beds]), SUM(DailyOccupancy[total_beds]), 0)
+		formatString: 0.0%
+		lineageTag: 0e3b0adc-a7df-53db-9cb6-4bd7f1d38c68
+
+	measure 'Avg Occupied Beds' = AVERAGE(DailyOccupancy[occupied_beds])
+		formatString: 0.0
+		lineageTag: 65115290-1ee1-54bd-bd34-10062efda24e
+
+	column occupancy_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 09256345-dbdd-5f90-8e01-e364ad3bbfcb
+		summarizeBy: none
+		sourceColumn: occupancy_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column department
+		dataType: string
+		lineageTag: 74c48b9c-d8ff-545f-bc0b-dcbc4079dcd4
+		summarizeBy: none
+		sourceColumn: department
+
+	column occupied_beds
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3b1c88a4-c857-5061-8a31-889b0e7fa0cd
+		summarizeBy: sum
+		sourceColumn: occupied_beds
+
+	column bed_assignments
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8ce4f16d-a390-5762-9af7-0703ee0b793a
+		summarizeBy: sum
+		sourceColumn: bed_assignments
+
+	column total_beds
+		dataType: int64
+		formatString: #,0
+		lineageTag: 08c3bb61-dd10-52a2-9ca9-947abf5a73f7
+		summarizeBy: sum
+		sourceColumn: total_beds
+
+	column available_beds
+		dataType: int64
+		formatString: #,0
+		lineageTag: 60534a01-b704-528a-ae18-61d4eb8417e8
+		summarizeBy: sum
+		sourceColumn: available_beds
+
+	column bed_occupancy_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 61f708ec-d533-5e8f-8fb0-f2b611aa5d3c
+		summarizeBy: average
+		sourceColumn: bed_occupancy_pct
+
+	column year_month
+		dataType: string
+		lineageTag: cbb40ab7-89e0-5291-9735-22a0e426c87f
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column month_name
+		dataType: string
+		lineageTag: 9fb13aa8-1258-5924-8be0-3c3a0557b98e
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: year_month
+
+	partition DailyOccupancy = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Charu\.gemini\antigravity\scratch\hospital-admissions-bed-occupancy\data\processed\daily_bed_occupancy.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"occupancy_date", type date}, {"department", text}, {"occupied_beds", Int64.Type}, {"bed_assignments", Int64.Type}, {"total_beds", Int64.Type}, {"available_beds", Int64.Type}, {"bed_occupancy_pct", type number}, {"year_month", text}, {"month_name", text}}, "en-US")
+				in
+				    ChangedType
+

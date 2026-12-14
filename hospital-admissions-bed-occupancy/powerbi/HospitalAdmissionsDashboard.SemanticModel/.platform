@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "HospitalAdmissionsDashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "729cf48c-dd70-4b87-829f-2635ee343d26"
+  }
+}

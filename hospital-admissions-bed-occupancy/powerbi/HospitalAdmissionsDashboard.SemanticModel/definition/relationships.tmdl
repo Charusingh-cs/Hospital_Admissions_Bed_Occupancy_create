@@ -1,0 +1,12 @@
+relationship 7a988ace-f58a-5b6e-b5e5-b2ab8b4d37a7
+	fromColumn: DailyOccupancy.department
+	toColumn: DepartmentKPIs.department
+
+relationship 1805c5fc-17a2-5fc2-b78c-902136fd9a41
+	fromColumn: HospitalBeds.department
+	toColumn: DepartmentKPIs.department
+
+relationship e004c092-f837-562d-988a-e4e61f4646ae
+	fromColumn: DailyOccupancy.year_month
+	toColumn: MonthlyKPIs.year_month
+

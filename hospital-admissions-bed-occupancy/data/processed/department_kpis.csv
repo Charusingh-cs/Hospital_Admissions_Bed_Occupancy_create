@@ -1,0 +1,8 @@
+department,total_admissions,unique_patients,active_inpatients,same_day_discharges,total_effective_bed_days,completed_discharges,avg_los_days,median_los_days,avg_effective_bed_days,total_beds,avg_daily_occupied_beds,avg_bed_occupancy_pct,peak_bed_occupancy_pct,same_day_discharge_pct
+General Medicine,432,366,7,36,1610,424,3.64,2.0,3.72,8,4.4,54.97,100.0,8.33
+Emergency,395,335,2,32,793,393,1.9,1.0,1.98,5,2.15,43.01,100.0,8.1
+Cardiology,343,306,4,11,1462,339,4.22,3.0,4.26,6,3.99,66.44,100.0,3.21
+Orthopedics,222,206,2,0,1113,219,5.02,4.0,5.02,5,3.03,60.55,100.0,0.0
+Pediatrics,202,187,3,7,711,198,3.44,2.0,3.47,4,1.92,47.88,100.0,3.47
+Neurology,102,100,3,0,567,98,5.47,4.0,5.47,3,1.52,50.5,100.0,0.0
+ICU,98,96,3,0,672,94,6.89,5.0,6.89,3,1.83,61.1,100.0,0.0

@@ -1,0 +1,105 @@
+-- =============================================================================
+-- Power BI DAX Measures for Hospital Admissions and Bed Occupancy Dashboard
+-- Import CSVs from data/processed/:
+--   - hospital_admissions_cleaned.csv -> rename table to 'Admissions'
+--   - daily_bed_occupancy.csv         -> rename table to 'DailyOccupancy'
+--   - hospital_beds_cleaned.csv       -> rename table to 'DimBeds'
+--   - department_kpis.csv             -> optional reference table
+--   - data_quality_report.csv         -> rename table to 'DataQualityReport'
+-- Also create a calculated Date table ('DimDate') and 'DimDepartment' bridge.
+-- =============================================================================
+
+-- 0. Calculated Date Table (Modeling -> New Table)
+DimDate =
+ADDCOLUMNS (
+    CALENDAR ( MIN ( DailyOccupancy[occupancy_date] ), MAX ( DailyOccupancy[occupancy_date] ) ),
+    "Year", YEAR ( [Date] ),
+    "Quarter", "Q" & FORMAT ( [Date], "Q" ),
+    "YearQuarter", FORMAT ( [Date], "YYYY" ) & "-Q" & FORMAT ( [Date], "Q" ),
+    "MonthNumber", MONTH ( [Date] ),
+    "YearMonth", FORMAT ( [Date], "YYYY-MM" ),
+    "MonthName", FORMAT ( [Date], "MMM YYYY" ),
+    "DayOfMonth", DAY ( [Date] )
+)
+
+-- 0b. Calculated Department Dimension Table (Modeling -> New Table)
+DimDepartment =
+SUMMARIZE (
+    DimBeds,
+    DimBeds[department],
+    "Total Beds", COUNTROWS ( FILTER ( DimBeds, DimBeds[is_active] = 1 ) )
+)
+
+-- 1. Core Admission KPIs
+Total Admissions =
+CALCULATE (
+    COUNTROWS ( Admissions ),
+    Admissions[exclude_from_kpi] = 0
+)
+
+Unique Patients =
+CALCULATE (
+    DISTINCTCOUNT ( Admissions[patient_id] ),
+    Admissions[exclude_from_kpi] = 0
+)
+
+Active Inpatients =
+CALCULATE (
+    COUNTROWS ( Admissions ),
+    Admissions[exclude_from_kpi] = 0,
+    Admissions[stay_status] = "Active"
+)
+
+Same-Day Discharges =
+CALCULATE (
+    COUNTROWS ( Admissions ),
+    Admissions[exclude_from_kpi] = 0,
+    Admissions[is_same_day_discharge] = 1
+)
+
+Same-Day Discharge % =
+DIVIDE ( [Same-Day Discharges], [Total Admissions], 0 )
+
+-- 2. Average Length of Stay (ALOS)
+Avg Length of Stay (Days) =
+CALCULATE (
+    AVERAGE ( Admissions[los_days] ),
+    Admissions[exclude_from_kpi] = 0,
+    Admissions[stay_status] = "Discharged"
+)
+
+Avg Effective Bed Days =
+CALCULATE (
+    AVERAGE ( Admissions[effective_bed_days] ),
+    Admissions[exclude_from_kpi] = 0,
+    Admissions[stay_status] = "Discharged"
+)
+
+-- 3. Bed Occupancy Measures (from DailyOccupancy grain)
+Avg Occupied Beds =
+AVERAGE ( DailyOccupancy[occupied_beds] )
+
+Total Capacity Bed-Days =
+SUM ( DailyOccupancy[total_beds] )
+
+Total Occupied Bed-Days =
+SUM ( DailyOccupancy[occupied_beds] )
+
+Bed Occupancy % =
+DIVIDE ( [Total Occupied Bed-Days], [Total Capacity Bed-Days], 0 )
+
+Peak Bed Occupancy % =
+DIVIDE ( MAX ( DailyOccupancy[bed_occupancy_pct] ), 100, 0 )
+
+-- 4. Data Quality Audit Measures
+Quarantined Overlap Rows =
+CALCULATE (
+    COUNTROWS ( Admissions ),
+    Admissions[exclude_from_kpi] = 1
+)
+
+Bed Conflict Admissions =
+CALCULATE (
+    COUNTROWS ( Admissions ),
+    Admissions[has_bed_overlap] = 1
+)

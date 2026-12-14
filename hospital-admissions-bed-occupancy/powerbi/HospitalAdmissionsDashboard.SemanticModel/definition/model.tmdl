@@ -1,0 +1,20 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["HospitalBeds","DailyOccupancy","DepartmentKPIs","MonthlyKPIs","DataQualityReport"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table HospitalBeds
+ref table DailyOccupancy
+ref table DepartmentKPIs
+ref table MonthlyKPIs
+ref table DataQualityReport
+

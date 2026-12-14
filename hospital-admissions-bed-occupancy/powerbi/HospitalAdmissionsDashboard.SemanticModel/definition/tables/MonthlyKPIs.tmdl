@@ -1,0 +1,116 @@
+table MonthlyKPIs
+	lineageTag: ed104b81-e537-5541-b2dd-b498a37cce12
+
+	column year_month
+		dataType: string
+		lineageTag: cbb40ab7-89e0-5291-9735-22a0e426c87f
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column month_name
+		dataType: string
+		lineageTag: 9fb13aa8-1258-5924-8be0-3c3a0557b98e
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: year_month
+
+	column total_admissions
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8f06f618-ebba-56ea-87d0-2a955f2418f0
+		summarizeBy: none
+		sourceColumn: total_admissions
+
+		annotation SummarizationSetBy = Automatic
+
+	column emergency_admissions
+		dataType: int64
+		formatString: #,0
+		lineageTag: e4d57268-529b-5421-b406-fb76078c1e6f
+		summarizeBy: none
+		sourceColumn: emergency_admissions
+
+		annotation SummarizationSetBy = Automatic
+
+	column elective_admissions
+		dataType: int64
+		formatString: #,0
+		lineageTag: c89e56a1-54b2-5970-801b-fb5e8676ffab
+		summarizeBy: none
+		sourceColumn: elective_admissions
+
+		annotation SummarizationSetBy = Automatic
+
+	column urgent_admissions
+		dataType: int64
+		formatString: #,0
+		lineageTag: 41435662-ce6c-5a96-9da9-c47d2fd1bb48
+		summarizeBy: none
+		sourceColumn: urgent_admissions
+
+		annotation SummarizationSetBy = Automatic
+
+	column observation_admissions
+		dataType: int64
+		formatString: #,0
+		lineageTag: fc695b7b-b7b4-578f-a6b6-a9ab2ee8822d
+		summarizeBy: none
+		sourceColumn: observation_admissions
+
+		annotation SummarizationSetBy = Automatic
+
+	column same_day_discharges
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1437e828-bee5-5650-bfe1-a49634a5fcd2
+		summarizeBy: none
+		sourceColumn: same_day_discharges
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_los_days
+		dataType: double
+		formatString: 0.00
+		lineageTag: 73e3eba7-9cb5-5ee7-978a-cfe1b8b3d1ea
+		summarizeBy: none
+		sourceColumn: avg_los_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_effective_bed_days
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8fb1fd84-72cf-5b29-9e1e-6a8717af0b0a
+		summarizeBy: none
+		sourceColumn: avg_effective_bed_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_bed_occupancy_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8e0a6b29-1798-50bc-8065-b5bf635fa6d8
+		summarizeBy: none
+		sourceColumn: avg_bed_occupancy_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_daily_occupied_beds
+		dataType: double
+		formatString: 0.00
+		lineageTag: e80e1d0a-f527-5556-aa54-bf1f300f3834
+		summarizeBy: none
+		sourceColumn: avg_daily_occupied_beds
+
+		annotation SummarizationSetBy = Automatic
+
+	partition MonthlyKPIs = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Charu\.gemini\antigravity\scratch\hospital-admissions-bed-occupancy\data\processed\monthly_admissions_kpis.csv"), [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"year_month", text}, {"month_name", text}, {"total_admissions", Int64.Type}, {"emergency_admissions", Int64.Type}, {"elective_admissions", Int64.Type}, {"urgent_admissions", Int64.Type}, {"observation_admissions", Int64.Type}, {"same_day_discharges", Int64.Type}, {"avg_los_days", type number}, {"avg_effective_bed_days", type number}, {"avg_bed_occupancy_pct", type number}, {"avg_daily_occupied_beds", type number}}, "en-US")
+				in
+				    ChangedType
+

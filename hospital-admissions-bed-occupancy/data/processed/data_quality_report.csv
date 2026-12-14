@@ -1,0 +1,8 @@
+check_name,severity,affected_records,resolution_applied,sample_admission_ids
+Exact Duplicate Admission IDs,High,0,Dropped exact duplicate admission_id rows keeping first occurrence,
+Same-Day Discharges (LOS = 0 days),Info,86,Retained los_days=0; assigned effective_bed_days=1 for daily bed occupancy,"ADM-10531, ADM-11455, ADM-11568, ADM-10768, ADM-10276"
+Active Inpatients (Missing Discharge Date),Info,24,Kept discharge_date NULL; set effective_discharge_date=snapshot_date for live occupancy,"ADM-11776, ADM-11518, ADM-11777, ADM-11778, ADM-11090"
+Stale Missing Discharge Dates (Imputed),Medium,5,Imputed effective_discharge_date using department median LOS; kept discharge_date NULL,"ADM-11782, ADM-11781, ADM-11784, ADM-11785, ADM-11783"
+Same-Patient Overlapping Admissions,High,6,Quarantined secondary overlapping admissions (exclude_from_kpi=1) to prevent double-counting,"ADM-11790, ADM-11788, ADM-11791, ADM-11786, ADM-11787, ADM-11789"
+Same-Bed Overlapping Conflicts,High,63,Flagged bed conflicts; daily occupancy counts distinct occupied beds to avoid >100% inflation,"ADM-11724, ADM-11455, ADM-11790, ADM-11776, ADM-11518, ADM-11777"
+Invalid / Inverted Dates (Discharge < Admission),Critical,3,Quarantined with exclude_from_kpi=1 so negative stays do not corrupt ALOS,"ADM-11799, ADM-11798, ADM-11800"

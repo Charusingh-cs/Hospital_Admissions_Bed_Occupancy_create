@@ -1,0 +1,131 @@
+table DepartmentKPIs
+	lineageTag: d7d916f9-c7af-5fd7-83f5-33977a746ebd
+
+	column department
+		dataType: string
+		lineageTag: 74c48b9c-d8ff-545f-bc0b-dcbc4079dcd4
+		summarizeBy: none
+		sourceColumn: department
+
+	column total_admissions
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8f06f618-ebba-56ea-87d0-2a955f2418f0
+		summarizeBy: sum
+		sourceColumn: total_admissions
+
+	column unique_patients
+		dataType: int64
+		formatString: #,0
+		lineageTag: 054bffc6-3f2f-5a94-aaa1-b5682f1e3df8
+		summarizeBy: sum
+		sourceColumn: unique_patients
+
+	column active_inpatients
+		dataType: int64
+		formatString: #,0
+		lineageTag: 19140d9d-0fc4-530e-8ad8-7ba16f83bfc5
+		summarizeBy: sum
+		sourceColumn: active_inpatients
+
+	column same_day_discharges
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1437e828-bee5-5650-bfe1-a49634a5fcd2
+		summarizeBy: sum
+		sourceColumn: same_day_discharges
+
+	column total_effective_bed_days
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6ff7e7f1-018d-56ff-b99d-f512e73a1241
+		summarizeBy: sum
+		sourceColumn: total_effective_bed_days
+
+	column completed_discharges
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9239417d-d086-587d-936d-a46990ba7fa7
+		summarizeBy: sum
+		sourceColumn: completed_discharges
+
+	column avg_los_days
+		dataType: double
+		formatString: 0.00
+		lineageTag: 73e3eba7-9cb5-5ee7-978a-cfe1b8b3d1ea
+		summarizeBy: sum
+		sourceColumn: avg_los_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column median_los_days
+		dataType: double
+		formatString: 0.0
+		lineageTag: c708d533-618a-5f92-a1b3-6939e3d5c28b
+		summarizeBy: sum
+		sourceColumn: median_los_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_effective_bed_days
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8fb1fd84-72cf-5b29-9e1e-6a8717af0b0a
+		summarizeBy: sum
+		sourceColumn: avg_effective_bed_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_beds
+		dataType: int64
+		formatString: #,0
+		lineageTag: 08c3bb61-dd10-52a2-9ca9-947abf5a73f7
+		summarizeBy: sum
+		sourceColumn: total_beds
+
+	column avg_daily_occupied_beds
+		dataType: double
+		formatString: 0.00
+		lineageTag: e80e1d0a-f527-5556-aa54-bf1f300f3834
+		summarizeBy: sum
+		sourceColumn: avg_daily_occupied_beds
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_bed_occupancy_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8e0a6b29-1798-50bc-8065-b5bf635fa6d8
+		summarizeBy: sum
+		sourceColumn: avg_bed_occupancy_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column peak_bed_occupancy_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: ecedbd8c-9bb1-5599-809c-42ee40a24c2b
+		summarizeBy: sum
+		sourceColumn: peak_bed_occupancy_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column same_day_discharge_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 798a1a1c-7e64-5ef0-82b1-d12b921b6b0d
+		summarizeBy: sum
+		sourceColumn: same_day_discharge_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DepartmentKPIs = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Charu\.gemini\antigravity\scratch\hospital-admissions-bed-occupancy\data\processed\department_kpis.csv"), [Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    ChangedType = Table.TransformColumnTypes(PromotedHeaders, {{"department", text}, {"total_admissions", Int64.Type}, {"unique_patients", Int64.Type}, {"active_inpatients", Int64.Type}, {"same_day_discharges", Int64.Type}, {"total_effective_bed_days", Int64.Type}, {"completed_discharges", Int64.Type}, {"avg_los_days", type number}, {"median_los_days", type number}, {"avg_effective_bed_days", type number}, {"total_beds", Int64.Type}, {"avg_daily_occupied_beds", type number}, {"avg_bed_occupancy_pct", type number}, {"peak_bed_occupancy_pct", type number}, {"same_day_discharge_pct", type number}}, "en-US")
+				in
+				    ChangedType
+

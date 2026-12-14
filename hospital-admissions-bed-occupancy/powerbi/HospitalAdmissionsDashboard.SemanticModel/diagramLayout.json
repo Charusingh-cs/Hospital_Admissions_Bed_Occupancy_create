@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 50,
+            "y": 300.18882293837487
+          },
+          "nodeIndex": "DailyOccupancy",
+          "nodeLineageTag": "1d84e508-5c92-5330-906e-466cfea53807",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1000.4165109659086,
+            "y": 213.11159490547641
+          },
+          "nodeIndex": "DataQualityReport",
+          "nodeLineageTag": "003569fa-0ae0-5b6f-8654-00f8f5cb5dfa",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 418.65456002573706,
+            "y": 300.22318981095276
+          },
+          "nodeIndex": "DepartmentKPIs",
+          "nodeLineageTag": "d7d916f9-c7af-5fd7-83f5-33977a746ebd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 766.41651096590863,
+            "y": 184.15066003928109
+          },
+          "nodeIndex": "HospitalBeds",
+          "nodeLineageTag": "51b9ea75-7c2b-5af9-9a8f-2466682009ca",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 147.62116608606868,
+            "y": -50
+          },
+          "nodeIndex": "MonthlyKPIs",
+          "nodeLineageTag": "ed104b81-e537-5541-b2dd-b498a37cce12",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

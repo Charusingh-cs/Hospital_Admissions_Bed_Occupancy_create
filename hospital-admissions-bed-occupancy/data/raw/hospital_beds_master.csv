@@ -1,0 +1,35 @@
+bed_id,department,ward_name,bed_type,is_active
+CARD-01,Cardiology,Cardiology-A,Standard,1
+CARD-02,Cardiology,Cardiology-A,Standard,1
+CARD-03,Cardiology,Cardiology-A,Standard,1
+CARD-04,Cardiology,Cardiology-A,Standard,1
+CARD-05,Cardiology,Cardiology-ICU,ICU,1
+CARD-06,Cardiology,Cardiology-ICU,ICU,1
+EMER-01,Emergency,ER-Trauma,Observation,1
+EMER-02,Emergency,ER-Trauma,Observation,1
+EMER-03,Emergency,ER-Trauma,Observation,1
+EMER-04,Emergency,ER-Obs,Standard,1
+EMER-05,Emergency,ER-Obs,Standard,1
+GMED-01,General Medicine,Med-East,Standard,1
+GMED-02,General Medicine,Med-East,Standard,1
+GMED-03,General Medicine,Med-East,Standard,1
+GMED-04,General Medicine,Med-East,Standard,1
+GMED-05,General Medicine,Med-East,Standard,1
+GMED-06,General Medicine,Med-West,Isolation,1
+GMED-07,General Medicine,Med-West,Isolation,1
+GMED-08,General Medicine,Med-West,Isolation,1
+ORTH-01,Orthopedics,Ortho-1,Standard,1
+ORTH-02,Orthopedics,Ortho-1,Standard,1
+ORTH-03,Orthopedics,Ortho-1,Standard,1
+ORTH-04,Orthopedics,Ortho-2,Standard,1
+ORTH-05,Orthopedics,Ortho-2,Standard,1
+PEDS-01,Pediatrics,Peds-Ward,Standard,1
+PEDS-02,Pediatrics,Peds-Ward,Standard,1
+PEDS-03,Pediatrics,Peds-ICU,ICU,1
+PEDS-04,Pediatrics,Peds-ICU,ICU,1
+NEUR-01,Neurology,Neuro-Ward,Standard,1
+NEUR-02,Neurology,Neuro-Ward,Standard,1
+NEUR-03,Neurology,Neuro-ICU,ICU,1
+ICU-01,ICU,Central-ICU,ICU,1
+ICU-02,ICU,Central-ICU,ICU,1
+ICU-03,ICU,Central-ICU,ICU,1
